@@ -39,6 +39,7 @@ export default function SectionHeading({
         {title}
       </h2>
       {subtitle && (
+        <p
           className={`max-w-xl mx-auto text-base leading-relaxed ${
             light ? 'text-white/90' : 'text-[#6b5744]'
           }`}
