@@ -19,7 +19,7 @@ export default function SectionHeading({
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.7 }}
-      className="text-center space-y-3 mb-12 md:mb-16"
+      className="text-center space-y-2 mb-8 md:mb-16"
     >
       {eyebrow && (
         <p
@@ -39,9 +39,8 @@ export default function SectionHeading({
         {title}
       </h2>
       {subtitle && (
-        <p
           className={`max-w-xl mx-auto text-base leading-relaxed ${
-            light ? 'text-white/80' : 'text-[#6b5744]'
+            light ? 'text-white/90' : 'text-[#6b5744]'
           }`}
         >
           {subtitle}

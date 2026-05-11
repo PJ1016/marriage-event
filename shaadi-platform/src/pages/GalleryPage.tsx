@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { X, ChevronLeft, ChevronRight } from 'lucide-react';
 import SectionHeading from '../components/SectionHeading';
 import { galleryImages } from '../data/eventData';
+import FloatingPetals from '../components/FloatingPetals';
 import type { GalleryImage } from '../types';
 
 type Category = 'all' | GalleryImage['category'];
@@ -35,15 +36,35 @@ export default function GalleryPage() {
     <div className="min-h-screen bg-[#fdf8f3] pt-20">
       {/* Hero */}
       <section
-        className="py-24 md:py-32 text-center relative overflow-hidden"
-        style={{
-          background:
-            'linear-gradient(135deg, #3d2c1e 0%, #6b3a2a 50%, #3d2c1e 100%)',
-        }}
+        className="py-16 md:py-32 text-center relative overflow-hidden bg-[#0d0705]"
       >
+        {/* Cinematic Background */}
+        <div className="absolute inset-0 z-0">
+          <video
+            autoPlay
+            loop
+            muted
+            playsInline
+            className="w-full h-full object-cover opacity-40"
+          >
+            <source
+              src="https://assets.mixkit.co/videos/preview/mixkit-bride-and-groom-walking-in-a-forest-41131-large.mp4"
+              type="video/mp4"
+            />
+          </video>
+          <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/40 to-[#fdf8f3]" />
+        </div>
+
+        <FloatingPetals />
+        
         <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute top-0 left-1/4 w-72 h-72 rounded-full bg-[#c9a96e]/10 blur-3xl" />
-          <div className="absolute bottom-0 right-1/4 w-72 h-72 rounded-full bg-[#c9a96e]/10 blur-3xl" />
+          <div
+            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full"
+            style={{
+              background:
+                "radial-gradient(circle, rgba(201,169,110,0.15) 0%, transparent 70%)",
+            }}
+          />
         </div>
         <div className="relative z-10 max-w-3xl mx-auto px-4">
           <motion.p
@@ -66,7 +87,7 @@ export default function GalleryPage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
-            className="text-white/70 text-lg"
+            className="text-white/90 text-lg"
           >
             Moments captured in time, memories to last a lifetime
           </motion.p>

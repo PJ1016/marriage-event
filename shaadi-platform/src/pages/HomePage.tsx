@@ -15,12 +15,10 @@ import {
 import CountdownTimer from "../components/CountdownTimer";
 import SectionHeading from "../components/SectionHeading";
 import FloatingPetals from "../components/FloatingPetals";
-import DemoInviteCard from "../components/DemoInviteCard";
 import {
   eventDetails,
   scheduleEvents,
   galleryImages,
-  PACKAGES,
   TESTIMONIALS,
   siteConfig,
 } from "../data/eventData";
@@ -152,15 +150,6 @@ export default function HomePage() {
             className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2"
           >
             <Link
-              to="/rsvp"
-              className="px-8 py-3.5 text-sm tracking-widest uppercase rounded-full font-sans font-semibold text-[#1a0f08]"
-              style={{
-                background: "linear-gradient(90deg, #c9a96e, #f5d78e, #c9a96e)",
-              }}
-            >
-              RSVP Now
-            </Link>
-            <Link
               to="/schedule"
               className="px-8 py-3.5 border border-white/20 text-white/80 text-sm tracking-widest uppercase rounded-full hover:border-[#c9a96e]/60 hover:text-[#c9a96e] transition-all duration-300 font-sans backdrop-blur-sm"
             >
@@ -189,7 +178,7 @@ export default function HomePage() {
 
       {/* ── GALLERY PREVIEW ── */}
       <section
-        className="py-24 md:py-32 relative"
+        className="py-16 md:py-32 relative"
         style={{
           background: "linear-gradient(180deg, #1a0f08 0%, #0d0705 100%)",
         }}
@@ -246,7 +235,7 @@ export default function HomePage() {
 
       {/* ── TESTIMONIALS ── */}
       <section
-        className="py-24 md:py-32"
+        className="py-16 md:py-32"
         style={{
           background: "linear-gradient(180deg, #1a0f08 0%, #0d0705 100%)",
         }}
@@ -326,7 +315,7 @@ export default function HomePage() {
       </section>
 
       {/* ── SCHEDULE PREVIEW ── */}
-      <section className="py-24 md:py-32 bg-[#fdf8f3]">
+      <section className="py-16 md:py-32 bg-[#fdf8f3]">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow="The Big Day"
@@ -374,7 +363,7 @@ export default function HomePage() {
       </section>
 
       {/* ── INFO CARDS ── */}
-      <section className="py-16 bg-white">
+      <section className="py-12 md:py-16 bg-white">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid md:grid-cols-3 gap-6">
             {[
@@ -425,7 +414,7 @@ export default function HomePage() {
 
       {/* ── FINAL CTA ── */}
       <section
-        className="py-28 md:py-36 text-center relative overflow-hidden"
+        className="py-20 md:py-36 text-center relative overflow-hidden"
         style={{
           background:
             "linear-gradient(160deg, #0d0705 0%, #1a0f08 50%, #0d0705 100%)",
@@ -496,12 +485,6 @@ export default function HomePage() {
               <MessageCircle className="w-5 h-5" />
               DM Us on Instagram
             </a>
-            <Link
-              to="/rsvp"
-              className="flex items-center gap-2 px-8 py-4 rounded-full text-sm tracking-widest uppercase font-sans border border-white/20 text-white/70 hover:border-[#c9a96e]/60 hover:text-[#c9a96e] transition-all duration-300"
-            >
-              See Live Demo <ArrowRight className="w-4 h-4" />
-            </Link>
           </motion.div>
 
           <motion.p

@@ -1,6 +1,6 @@
-import { motion } from 'framer-motion';
-import { Heart } from 'lucide-react';
-import { eventDetails } from '../data/eventData';
+import { motion } from "framer-motion";
+import { Heart } from "lucide-react";
+import { eventDetails } from "../data/eventData";
 
 /**
  * A standalone "live demo" invitation card — the centrepiece of the
@@ -24,7 +24,7 @@ export default function DemoInviteCard() {
         className="relative rounded-3xl overflow-hidden border border-[#c9a96e]/40 shadow-2xl"
         style={{
           background:
-            'linear-gradient(160deg, #1a0f08 0%, #2d1a0e 40%, #1a0f08 100%)',
+            "linear-gradient(160deg, #1a0f08 0%, #2d1a0e 40%, #1a0f08 100%)",
         }}
       >
         {/* Top ornament strip */}
@@ -32,7 +32,7 @@ export default function DemoInviteCard() {
           className="h-1.5 w-full"
           style={{
             background:
-              'linear-gradient(90deg, transparent, #c9a96e, #f5d78e, #c9a96e, transparent)',
+              "linear-gradient(90deg, transparent, #c9a96e, #f5d78e, #c9a96e, transparent)",
           }}
         />
 
@@ -106,9 +106,9 @@ export default function DemoInviteCard() {
           {/* Countdown pills */}
           <div className="flex justify-center gap-2">
             {[
-              { v: '180', l: 'Days' },
-              { v: '12', l: 'Hours' },
-              { v: '34', l: 'Mins' },
+              { v: "180", l: "Days" },
+              { v: "12", l: "Hours" },
+              { v: "34", l: "Mins" },
             ].map(({ v, l }) => (
               <div
                 key={l}
@@ -129,19 +129,6 @@ export default function DemoInviteCard() {
               </div>
             ))}
           </div>
-
-          {/* CTA */}
-          <button
-            className="w-full py-3 rounded-xl text-xs tracking-[0.3em] uppercase font-medium transition-all duration-300 hover:shadow-lg hover:shadow-[#c9a96e]/30"
-            style={{
-              background:
-                'linear-gradient(90deg, #c9a96e 0%, #f5d78e 50%, #c9a96e 100%)',
-              color: '#1a0f08',
-              fontFamily: "'Jost', sans-serif",
-            }}
-          >
-            RSVP Now
-          </button>
         </div>
 
         {/* Bottom ornament strip */}
@@ -149,15 +136,15 @@ export default function DemoInviteCard() {
           className="h-1.5 w-full"
           style={{
             background:
-              'linear-gradient(90deg, transparent, #c9a96e, #f5d78e, #c9a96e, transparent)',
+              "linear-gradient(90deg, transparent, #c9a96e, #f5d78e, #c9a96e, transparent)",
           }}
         />
       </div>
 
       {/* "Live Demo" badge */}
       <motion.div
-        animate={{ rotate: ['-3deg', '3deg', '-3deg'] }}
-        transition={{ repeat: Infinity, duration: 3, ease: 'easeInOut' }}
+        animate={{ rotate: ["-3deg", "3deg", "-3deg"] }}
+        transition={{ repeat: Infinity, duration: 3, ease: "easeInOut" }}
         className="absolute -top-4 -right-4 bg-[#c9a96e] text-[#1a0f08] text-[10px] font-bold tracking-widest uppercase px-3 py-1.5 rounded-full shadow-lg"
         style={{ fontFamily: "'Jost', sans-serif" }}
       >

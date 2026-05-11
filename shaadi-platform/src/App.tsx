@@ -1,13 +1,12 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
-import Navbar from './components/Navbar';
-import Footer from './components/Footer';
-import HomePage from './pages/HomePage';
-import StoryPage from './pages/StoryPage';
-import SchedulePage from './pages/SchedulePage';
-import VenuePage from './pages/VenuePage';
-import GalleryPage from './pages/GalleryPage';
-import RSVPPage from './pages/RSVPPage';
-import AdminPage from './pages/AdminPage';
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import Navbar from "./components/Navbar";
+import Footer from "./components/Footer";
+import HomePage from "./pages/HomePage";
+import StoryPage from "./pages/StoryPage";
+import SchedulePage from "./pages/SchedulePage";
+import VenuePage from "./pages/VenuePage";
+import GalleryPage from "./pages/GalleryPage";
+import AdminPage from "./pages/AdminPage";
 
 export default function App() {
   return (
@@ -21,7 +20,6 @@ export default function App() {
             <Route path="/schedule" element={<SchedulePage />} />
             <Route path="/venue" element={<VenuePage />} />
             <Route path="/gallery" element={<GalleryPage />} />
-            <Route path="/rsvp" element={<RSVPPage />} />
             <Route path="/admin" element={<AdminPage />} />
           </Routes>
         </main>

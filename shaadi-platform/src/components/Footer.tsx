@@ -1,11 +1,11 @@
-import { eventDetails } from '../data/eventData';
-import dayjs from 'dayjs';
-import { Heart } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { eventDetails } from "../data/eventData";
+import dayjs from "dayjs";
+import { Heart } from "lucide-react";
+import { Link } from "react-router-dom";
 
 export default function Footer() {
   const weddingDate = dayjs(eventDetails.weddingDate);
-  
+
   return (
     <footer className="bg-[#3d2c1e] text-[#e8d5b7] py-12 mt-auto">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -17,16 +17,15 @@ export default function Footer() {
             {eventDetails.brideFirstName} & {eventDetails.groomFirstName}
           </h2>
           <p className="text-sm tracking-widest uppercase text-[#e8d5b7]/80">
-            {weddingDate.format('D MMMM YYYY')} · {eventDetails.venue.city}
+            {weddingDate.format("D MMMM YYYY")} · {eventDetails.venue.city}
           </p>
 
           <div className="flex justify-center gap-6 pt-2">
             {[
-              { label: 'Home', path: '/' },
-              { label: 'Schedule', path: '/schedule' },
-              { label: 'Venue', path: '/venue' },
-              { label: 'Gallery', path: '/gallery' },
-              { label: 'RSVP', path: '/rsvp' },
+              { label: "Home", path: "/" },
+              { label: "Schedule", path: "/schedule" },
+              { label: "Venue", path: "/venue" },
+              { label: "Gallery", path: "/gallery" },
             ].map((link) => (
               <Link
                 key={link.path}

@@ -132,63 +132,6 @@ export const siteConfig = {
   deliveryTime: "48 hours",
 };
 
-export const PACKAGES = [
-  {
-    name: "Silver",
-    price: "₹4,999",
-    tagline: "Perfect start",
-    color: "from-[#8a9bb0] to-[#6b7d8f]",
-    border: "border-[#8a9bb0]/40",
-    features: [
-      "Beautiful invitation website",
-      "Countdown timer",
-      "Event schedule page",
-      "RSVP form",
-      "Mobile responsive",
-      "30-day hosting",
-    ],
-    cta: "Get Started",
-    popular: false,
-  },
-  {
-    name: "Gold",
-    price: "₹9,999",
-    tagline: "Most popular",
-    color: "from-[#c9a96e] to-[#f5d78e]",
-    border: "border-[#c9a96e]/60",
-    features: [
-      "Everything in Silver",
-      "Photo gallery (50 photos)",
-      "Venue map & directions",
-      "Our Story page",
-      "Custom domain name",
-      "1-year hosting",
-      "WhatsApp share link",
-    ],
-    cta: "Get Gold",
-    popular: true,
-  },
-  {
-    name: "Platinum",
-    price: "₹18,999",
-    tagline: "Royal experience",
-    color: "from-[#e8e0f0] to-[#c9b8e8]",
-    border: "border-[#c9b8e8]/50",
-    features: [
-      "Everything in Gold",
-      "Unlimited photos",
-      "Video background hero",
-      "Live streaming link",
-      "Guest messaging board",
-      "Admin dashboard",
-      "Priority support",
-      "2-year hosting",
-    ],
-    cta: "Go Platinum",
-    popular: false,
-  },
-];
-
 export const TESTIMONIALS = [
   {
     name: "Sneha & Rahul",

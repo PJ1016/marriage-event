@@ -1,17 +1,16 @@
-import { useState, useEffect } from 'react';
-import { Link, useLocation } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, Heart } from 'lucide-react';
+import { useState, useEffect } from "react";
+import { Link, useLocation } from "react-router-dom";
+import { motion, AnimatePresence } from "framer-motion";
+import { Menu, X, Heart } from "lucide-react";
 
-import { eventDetails } from '../data/eventData';
+import { eventDetails } from "../data/eventData";
 
 const navLinks = [
-  { label: 'Home', path: '/' },
-  { label: 'Our Story', path: '/story' },
-  { label: 'Schedule', path: '/schedule' },
-  { label: 'Venue', path: '/venue' },
-  { label: 'Gallery', path: '/gallery' },
-  { label: 'RSVP', path: '/rsvp' },
+  { label: "Home", path: "/" },
+  { label: "Our Story", path: "/story" },
+  { label: "Schedule", path: "/schedule" },
+  { label: "Venue", path: "/venue" },
+  { label: "Gallery", path: "/gallery" },
 ];
 
 export default function Navbar() {
@@ -21,8 +20,8 @@ export default function Navbar() {
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 40);
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   useEffect(() => {
@@ -33,9 +32,9 @@ export default function Navbar() {
     <motion.header
       initial={{ y: -80 }}
       animate={{ y: 0 }}
-      transition={{ duration: 0.6, ease: 'easeOut' }}
+      transition={{ duration: 0.6, ease: "easeOut" }}
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-        scrolled
+        scrolled || location.pathname !== '/'
           ? 'bg-[#0d0705]/90 backdrop-blur-xl shadow-lg border-b border-[#c9a96e]/15'
           : 'bg-transparent'
       }`}
@@ -65,8 +64,8 @@ export default function Navbar() {
                   to={link.path}
                   className={`relative px-4 py-2 text-sm font-sans tracking-widest uppercase transition-colors duration-200 ${
                     location.pathname === link.path
-                      ? 'text-[#c9a96e]'
-                      : 'text-white/80 hover:text-[#c9a96e]'
+                      ? "text-[#c9a96e]"
+                      : "text-white/80 hover:text-[#c9a96e]"
                   }`}
                 >
                   {link.label}
@@ -79,21 +78,13 @@ export default function Navbar() {
                 </Link>
               </li>
             ))}
-            <li>
-              <Link
-                to="/rsvp"
-                className="ml-4 px-5 py-2 bg-[#c9a96e] text-white text-sm font-sans tracking-widest uppercase rounded-full hover:bg-[#b8935a] transition-colors duration-200"
-              >
-                RSVP Now
-              </Link>
-            </li>
           </ul>
 
           {/* Mobile Menu Button */}
           <button
             onClick={() => setIsOpen(!isOpen)}
             className="md:hidden p-2 text-white/70 hover:text-[#c9a96e] transition-colors"
-            aria-label={isOpen ? 'Close menu' : 'Open menu'}
+            aria-label={isOpen ? "Close menu" : "Open menu"}
             aria-expanded={isOpen}
           >
             {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
@@ -106,7 +97,7 @@ export default function Navbar() {
         {isOpen && (
           <motion.div
             initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
+            animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.3 }}
             className="md:hidden bg-[#0d0705]/95 backdrop-blur-xl border-t border-[#c9a96e]/15 overflow-hidden"
@@ -123,8 +114,8 @@ export default function Navbar() {
                     to={link.path}
                     className={`block px-4 py-3 rounded-lg text-sm font-sans tracking-widest uppercase transition-colors ${
                       location.pathname === link.path
-                        ? 'bg-[#c9a96e]/15 text-[#c9a96e]'
-                        : 'text-white/60 hover:bg-[#c9a96e]/10 hover:text-[#c9a96e]'
+                        ? "bg-[#c9a96e]/15 text-[#c9a96e]"
+                        : "text-white/60 hover:bg-[#c9a96e]/10 hover:text-[#c9a96e]"
                     }`}
                   >
                     {link.label}

@@ -1,26 +1,27 @@
-import { motion } from 'framer-motion';
-import { MapPin, Phone, Globe, Car, Plane, Train } from 'lucide-react';
-import SectionHeading from '../components/SectionHeading';
-import { eventDetails } from '../data/eventData';
+import { motion } from "framer-motion";
+import { MapPin, Phone, Globe, Car, Plane, Train } from "lucide-react";
+import SectionHeading from "../components/SectionHeading";
+import { eventDetails } from "../data/eventData";
+import FloatingPetals from "../components/FloatingPetals";
 
 const travelOptions = [
   {
     icon: <Plane className="w-6 h-6 text-[#c9a96e]" />,
-    title: 'By Air',
+    title: "By Air",
     description:
-      'Indira Gandhi International Airport (DEL) is 12 km away. Taxis and app cabs are readily available.',
+      "Indira Gandhi International Airport (DEL) is 12 km away. Taxis and app cabs are readily available.",
   },
   {
     icon: <Train className="w-6 h-6 text-[#c9a96e]" />,
-    title: 'By Train',
+    title: "By Train",
     description:
-      'New Delhi Railway Station is 8 km away. Hazrat Nizamuddin Station is 6 km away.',
+      "New Delhi Railway Station is 8 km away. Hazrat Nizamuddin Station is 6 km away.",
   },
   {
     icon: <Car className="w-6 h-6 text-[#c9a96e]" />,
-    title: 'By Car',
+    title: "By Car",
     description:
-      'Ample parking available on-site. Valet parking service will be provided for all guests.',
+      "Ample parking available on-site. Valet parking service will be provided for all guests.",
   },
 ];
 
@@ -28,15 +29,34 @@ export default function VenuePage() {
   return (
     <div className="min-h-screen bg-[#fdf8f3] pt-20">
       {/* Hero */}
-      <section
-        className="py-24 md:py-32 text-center relative overflow-hidden"
-        style={{
-          background:
-            'linear-gradient(135deg, #3d2c1e 0%, #5a3020 50%, #3d2c1e 100%)',
-        }}
-      >
+      <section className="py-16 md:py-32 text-center relative overflow-hidden bg-[#0d0705]">
+        {/* Cinematic Background */}
+        <div className="absolute inset-0 z-0">
+          <video
+            autoPlay
+            loop
+            muted
+            playsInline
+            className="w-full h-full object-cover opacity-40"
+          >
+            <source
+              src="https://assets.mixkit.co/videos/preview/mixkit-grand-mansion-with-a-pool-41134-large.mp4"
+              type="video/mp4"
+            />
+          </video>
+          <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/40 to-[#fdf8f3]" />
+        </div>
+
+        <FloatingPetals />
+
         <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute bottom-0 left-1/3 w-72 h-72 rounded-full bg-[#c9a96e]/10 blur-3xl" />
+          <div
+            className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full"
+            style={{
+              background:
+                "radial-gradient(circle, rgba(201,169,110,0.15) 0%, transparent 70%)",
+            }}
+          />
         </div>
         <div className="relative z-10 max-w-3xl mx-auto px-4">
           <motion.p
@@ -59,7 +79,7 @@ export default function VenuePage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.2 }}
-            className="text-white/70 text-lg"
+            className="text-white/90 text-lg"
           >
             A palace fit for a royal celebration
           </motion.p>
@@ -67,7 +87,7 @@ export default function VenuePage() {
       </section>
 
       {/* Venue Details */}
-      <section className="py-20 md:py-28">
+      <section className="py-12 md:py-28">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-12 items-start">
             {/* Info */}
@@ -115,7 +135,9 @@ export default function VenuePage() {
                     <p className="font-medium text-[#3d2c1e] text-sm">
                       Contact
                     </p>
-                    <p className="text-[#6b5744] text-sm">{eventDetails.venue.phone}</p>
+                    <p className="text-[#6b5744] text-sm">
+                      {eventDetails.venue.phone}
+                    </p>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
@@ -171,7 +193,7 @@ export default function VenuePage() {
       </section>
 
       {/* Travel */}
-      <section className="py-20 bg-white">
+      <section className="py-12 bg-white">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow="Getting Here"
@@ -205,7 +227,7 @@ export default function VenuePage() {
       </section>
 
       {/* Accommodation */}
-      <section className="py-20 bg-[#fdf8f3]">
+      <section className="py-12 bg-[#fdf8f3]">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <SectionHeading
             eyebrow="Stay With Us"
@@ -219,14 +241,17 @@ export default function VenuePage() {
             className="bg-white rounded-2xl p-8 border border-[#e8d5b7] shadow-sm"
           >
             <p className="text-[#6b5744] leading-relaxed mb-6">
-              We have reserved a block of rooms at {eventDetails.venue.name} at a
-              special rate for our wedding guests. Please mention{' '}
-              <strong className="text-[#3d2c1e]">"{eventDetails.accommodation?.discountCode}"</strong>{' '}
-              when booking to avail the discounted rate. Rooms are available from
+              We have reserved a block of rooms at {eventDetails.venue.name} at
+              a special rate for our wedding guests. Please mention{" "}
+              <strong className="text-[#3d2c1e]">
+                "{eventDetails.accommodation?.discountCode}"
+              </strong>{" "}
+              when booking to avail the discounted rate. Rooms are available
+              from
               {eventDetails.accommodation?.dates}.
             </p>
             <a
-              href={`tel:${eventDetails.venue.phone.replace(/\s+/g, '')}`}
+              href={`tel:${eventDetails.venue.phone.replace(/\s+/g, "")}`}
               className="inline-flex items-center gap-2 px-6 py-3 border border-[#c9a96e] text-[#c9a96e] text-sm tracking-widest uppercase rounded-full hover:bg-[#c9a96e] hover:text-white transition-all duration-300"
             >
               <Phone className="w-4 h-4" />
