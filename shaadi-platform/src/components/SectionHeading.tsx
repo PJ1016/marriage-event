@@ -49,11 +49,11 @@ export default function SectionHeading({
       )}
       <div className="flex items-center justify-center gap-3 pt-2">
         <span
-          className={`h-px w-12 ${light ? 'bg-white/40' : 'bg-[#c9a96e]/40'}`}
+          className={`h-px w-12 ${light ? 'bg-white/40' : 'bg-[var(--telugu-gold)]/60'}`}
         />
-        <span className="text-[#c9a96e] text-lg">✦</span>
+        <span className="text-[var(--telugu-gold)] text-lg">✦</span>
         <span
-          className={`h-px w-12 ${light ? 'bg-white/40' : 'bg-[#c9a96e]/40'}`}
+          className={`h-px w-12 ${light ? 'bg-white/40' : 'bg-[var(--telugu-gold)]/60'}`}
         />
       </div>
     </motion.div>

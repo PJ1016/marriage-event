@@ -4,6 +4,11 @@
   :root {
     --font-serif: 'Cormorant Garamond', Georgia, serif;
     --font-sans: 'Jost', system-ui, sans-serif;
+    --telugu-gold: #FFD700;
+    --telugu-maroon: #800000;
+    --telugu-emerald: #047857;
+    --telugu-silk: #fdf8f3;
+    --telugu-kumkum: #B22222;
   }
 
   * {

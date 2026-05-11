@@ -15,6 +15,7 @@ import {
 import CountdownTimer from "../components/CountdownTimer";
 import SectionHeading from "../components/SectionHeading";
 import FloatingPetals from "../components/FloatingPetals";
+import Muggu from "../components/Muggu";
 import {
   eventDetails,
   scheduleEvents,
@@ -79,13 +80,21 @@ export default function HomePage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.2 }}
-            className="flex items-center justify-center gap-3"
+            className="flex flex-col items-center gap-3"
           >
-            <span className="h-px w-10 bg-[#c9a96e]/50" />
-            <p className="text-[10px] tracking-[0.5em] uppercase text-[#c9a96e] font-sans">
-              Together with their families
+            <p 
+              className="text-2xl md:text-3xl text-[var(--telugu-gold)] mb-1"
+              style={{ fontFamily: "'Gidugu', serif" }}
+            >
+              శ్రీరస్తు శుభమస్తు
             </p>
-            <span className="h-px w-10 bg-[#c9a96e]/50" />
+            <div className="flex items-center gap-3">
+              <span className="h-px w-10 bg-[var(--telugu-gold)]/50" />
+              <p className="text-[10px] tracking-[0.5em] uppercase text-[var(--telugu-gold)] font-sans">
+                Together with their families
+              </p>
+              <span className="h-px w-10 bg-[var(--telugu-gold)]/50" />
+            </div>
           </motion.div>
 
           <motion.div
@@ -113,6 +122,12 @@ export default function HomePage() {
               </span>
               <span className="block text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-light">
                 {eventDetails.groomFirstName} {eventDetails.groomLastName}
+              </span>
+              <span 
+                className="block text-lg md:text-xl tracking-[0.2em] uppercase text-[#c9a96e] mt-6 font-sans"
+                style={{ fontFamily: "'Noto Sans Telugu', sans-serif" }}
+              >
+                వివాహ ఆహ్వాన పత్రిక
               </span>
             </h1>
           </motion.div>
@@ -235,11 +250,13 @@ export default function HomePage() {
 
       {/* ── TESTIMONIALS ── */}
       <section
-        className="py-16 md:py-32"
+        className="py-16 md:py-32 relative overflow-hidden"
         style={{
           background: "linear-gradient(180deg, #1a0f08 0%, #0d0705 100%)",
         }}
       >
+        <Muggu className="absolute -top-10 -left-10 opacity-10" size={240} />
+        <Muggu className="absolute -bottom-10 -right-10 opacity-10 rotate-180" size={240} />
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow="Happy Couples"
@@ -315,7 +332,9 @@ export default function HomePage() {
       </section>
 
       {/* ── SCHEDULE PREVIEW ── */}
-      <section className="py-16 md:py-32 bg-[#fdf8f3]">
+      <section className="py-16 md:py-32 bg-[#fdf8f3] relative overflow-hidden">
+        <Muggu className="absolute -top-12 -right-12 opacity-10" size={260} />
+        <Muggu className="absolute -bottom-12 -left-12 opacity-10" size={260} />
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow="The Big Day"

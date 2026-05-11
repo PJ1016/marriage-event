@@ -13,11 +13,11 @@ interface Petal {
 }
 
 const COLORS = [
-  'rgba(201,169,110,0.6)',
-  'rgba(255,200,150,0.5)',
-  'rgba(255,180,180,0.45)',
-  'rgba(255,220,180,0.5)',
-  'rgba(220,160,120,0.4)',
+  'rgba(255, 191, 0, 0.7)',  // Amber Marigold
+  'rgba(255, 140, 0, 0.6)',  // Dark Orange
+  'rgba(255, 215, 0, 0.7)',  // Gold
+  'rgba(255, 69, 0, 0.5)',   // Orange Red
+  'rgba(255, 165, 0, 0.6)',  // Orange
 ];
 
 function createPetal(canvasWidth: number): Petal {
@@ -41,18 +41,16 @@ function drawPetal(ctx: CanvasRenderingContext2D, petal: Petal) {
   ctx.globalAlpha = petal.opacity;
   ctx.fillStyle = petal.color;
   ctx.beginPath();
-  // Petal shape using bezier curves
-  ctx.moveTo(0, -petal.size);
-  ctx.bezierCurveTo(
-    petal.size * 0.8, -petal.size * 0.5,
-    petal.size * 0.8, petal.size * 0.5,
-    0, petal.size
-  );
-  ctx.bezierCurveTo(
-    -petal.size * 0.8, petal.size * 0.5,
-    -petal.size * 0.8, -petal.size * 0.5,
-    0, -petal.size
-  );
+  // Ruffled Marigold shape
+  for (let i = 0; i < 6; i++) {
+    const angle = (i * Math.PI * 2) / 6;
+    const r = petal.size * (1 + Math.sin(i * 2) * 0.2);
+    const x = Math.cos(angle) * r;
+    const y = Math.sin(angle) * r;
+    if (i === 0) ctx.moveTo(x, y);
+    else ctx.quadraticCurveTo(0, 0, x, y);
+  }
+  ctx.closePath();
   ctx.fill();
   ctx.restore();
 }

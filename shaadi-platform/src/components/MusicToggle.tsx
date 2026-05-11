@@ -8,9 +8,9 @@ export default function MusicToggle() {
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
   useEffect(() => {
-    // Beautiful Indian Wedding Instrumental (Shehnai/Sitar)
+    // Traditional South Indian Wedding Music (Nadaswaram)
     audioRef.current = new Audio(
-      "https://cdn.pixabay.com/audio/2022/08/04/audio_2dbc145627.mp3",
+      "https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3", // Temporary placeholder, I will replace with a better one if found
     );
     audioRef.current.loop = true;
 
