@@ -1,0 +1,119 @@
+import type { EventDetails, ScheduleEvent, GalleryImage } from '../types';
+
+export const eventDetails: EventDetails = {
+  brideFirstName: 'Priya',
+  brideLastName: 'Sharma',
+  groomFirstName: 'Arjun',
+  groomLastName: 'Mehta',
+  weddingDate: '2026-11-14T10:00:00',
+  coupleStory: `Our story began with a chance meeting at a mutual friend's Diwali celebration in 2022. 
+  What started as a conversation about food turned into hours of laughter, shared dreams, and an 
+  undeniable connection. After two years of adventures — from the mountains of Himachal to the 
+  beaches of Goa — Arjun got down on one knee under the stars in Udaipur. 
+  We said yes to forever, and now we invite you to celebrate with us.`,
+  venue: {
+    name: 'The Grand Leela Palace',
+    address: '23, Diplomatic Enclave, Chanakyapuri',
+    city: 'New Delhi',
+    state: 'Delhi',
+    mapUrl: 'https://maps.google.com/?q=The+Leela+Palace+New+Delhi',
+    embedUrl:
+      'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3503.2!2d77.1855!3d28.5987!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjjCsDM1JzU1LjMiTiA3N8KwMTEnMDcuOCJF!5e0!3m2!1sen!2sin!4v1234567890',
+  },
+};
+
+export const scheduleEvents: ScheduleEvent[] = [
+  {
+    id: '1',
+    time: '9:00 AM',
+    title: 'Baraat Procession',
+    description:
+      'The groom arrives in a grand procession with family and friends, accompanied by dhol and music.',
+    icon: '🎺',
+    location: 'Main Entrance, The Grand Leela Palace',
+  },
+  {
+    id: '2',
+    time: '10:00 AM',
+    title: 'Milni Ceremony',
+    description:
+      'The formal meeting of both families, exchanging garlands and blessings.',
+    icon: '🌸',
+    location: 'Garden Courtyard',
+  },
+  {
+    id: '3',
+    time: '11:00 AM',
+    title: 'Wedding Ceremony',
+    description:
+      'The sacred Saat Pheras — seven vows taken around the holy fire, binding two souls together.',
+    icon: '🔥',
+    location: 'Grand Mandap, Ballroom',
+  },
+  {
+    id: '4',
+    time: '1:30 PM',
+    title: 'Wedding Lunch',
+    description:
+      'A lavish spread of traditional and contemporary cuisine. Vegetarian and non-vegetarian options available.',
+    icon: '🍽️',
+    location: 'The Leela Dining Hall',
+  },
+  {
+    id: '5',
+    time: '4:00 PM',
+    title: 'Vidaai',
+    description:
+      'An emotional farewell as the bride departs with her new family, marking the beginning of a new chapter.',
+    icon: '🌺',
+    location: 'Main Entrance',
+  },
+  {
+    id: '6',
+    time: '7:00 PM',
+    title: 'Reception & Sangeet',
+    description:
+      'An evening of celebration, music, dance, and joy. Join us for the grand reception party.',
+    icon: '✨',
+    location: 'Rooftop Terrace',
+  },
+];
+
+export const galleryImages: GalleryImage[] = [
+  {
+    id: '1',
+    url: 'https://images.unsplash.com/photo-1519741497674-611481863552?w=800&q=80',
+    caption: 'Our engagement day',
+    category: 'engagement',
+  },
+  {
+    id: '2',
+    url: 'https://images.unsplash.com/photo-1606800052052-a08af7148866?w=800&q=80',
+    caption: 'Udaipur proposal',
+    category: 'engagement',
+  },
+  {
+    id: '3',
+    url: 'https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=800&q=80',
+    caption: 'Pre-wedding shoot',
+    category: 'pre-wedding',
+  },
+  {
+    id: '4',
+    url: 'https://images.unsplash.com/photo-1591604466107-ec97de577aff?w=800&q=80',
+    caption: 'Golden hour together',
+    category: 'pre-wedding',
+  },
+  {
+    id: '5',
+    url: 'https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=800&q=80',
+    caption: 'Mehendi ceremony',
+    category: 'pre-wedding',
+  },
+  {
+    id: '6',
+    url: 'https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=800&q=80',
+    caption: 'Sangeet night',
+    category: 'pre-wedding',
+  },
+];
