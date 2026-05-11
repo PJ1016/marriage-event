@@ -70,7 +70,7 @@ export default function CountdownTimer({ targetDate }: CountdownTimerProps) {
         className="text-white/90 text-xl italic"
         style={{ fontFamily: "'Cormorant Garamond', serif" }}
       >
-        Today is the day! 🎉
+        Witness the beginning of a timeless story.
       </p>
     );
   }

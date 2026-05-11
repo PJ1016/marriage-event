@@ -1,7 +1,11 @@
+import { eventDetails } from '../data/eventData';
+import dayjs from 'dayjs';
 import { Heart } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 export default function Footer() {
+  const weddingDate = dayjs(eventDetails.weddingDate);
+  
   return (
     <footer className="bg-[#3d2c1e] text-[#e8d5b7] py-12 mt-auto">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -10,10 +14,10 @@ export default function Footer() {
             className="text-3xl md:text-4xl text-[#c9a96e]"
             style={{ fontFamily: "'Cormorant Garamond', serif" }}
           >
-            Priya & Arjun
+            {eventDetails.brideFirstName} & {eventDetails.groomFirstName}
           </h2>
           <p className="text-sm tracking-widest uppercase text-[#e8d5b7]/80">
-            14 November 2026 · New Delhi
+            {weddingDate.format('D MMMM YYYY')} · {eventDetails.venue.city}
           </p>
 
           <div className="flex justify-center gap-6 pt-2">

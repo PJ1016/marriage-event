@@ -7,6 +7,8 @@ import { CheckCircle, Loader2, AlertCircle } from 'lucide-react';
 import SectionHeading from '../components/SectionHeading';
 import { useAppDispatch, useAppSelector } from '../hooks/useAppDispatch';
 import { submitRSVP, resetStatus } from '../store/rsvpSlice';
+import { eventDetails, siteConfig } from '../data/eventData';
+import dayjs from 'dayjs';
 import type { RSVPFormData } from '../types';
 
 const rsvpSchema = z.object({
@@ -128,7 +130,7 @@ export default function RSVPPage() {
             transition={{ delay: 0.2 }}
             className="text-white/80 text-lg"
           >
-            Please respond by 1st October 2026
+            Please respond by {dayjs(eventDetails.weddingDate).subtract(1, 'month').format('1st MMMM YYYY')}
           </motion.p>
         </div>
       </section>
@@ -310,12 +312,12 @@ export default function RSVPPage() {
                 </button>
 
                 <p className="text-center text-xs text-[#8a7060]">
-                  Please RSVP by 1st October 2026. For questions, contact us at{' '}
+                  Please RSVP by {dayjs(eventDetails.weddingDate).subtract(1, 'month').format('1st MMMM YYYY')}. For questions, contact us at{' '}
                   <a
-                    href="mailto:wedding@priyaarjun.com"
+                    href={`mailto:${siteConfig.email}`}
                     className="text-[#c9a96e] hover:underline"
                   >
-                    wedding@priyaarjun.com
+                    {siteConfig.email}
                   </a>
                 </p>
               </motion.form>

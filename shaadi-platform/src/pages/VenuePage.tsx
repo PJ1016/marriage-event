@@ -115,7 +115,7 @@ export default function VenuePage() {
                     <p className="font-medium text-[#3d2c1e] text-sm">
                       Contact
                     </p>
-                    <p className="text-[#6b5744] text-sm">+91 11 3933 1234</p>
+                    <p className="text-[#6b5744] text-sm">{eventDetails.venue.phone}</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
@@ -125,12 +125,12 @@ export default function VenuePage() {
                       Website
                     </p>
                     <a
-                      href="https://www.theleela.com/en_us/hotels-in-new-delhi/"
+                      href={eventDetails.venue.website}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="text-[#c9a96e] text-sm hover:underline"
                     >
-                      www.theleela.com
+                      {new URL(eventDetails.venue.website).hostname}
                     </a>
                   </div>
                 </div>
@@ -219,14 +219,14 @@ export default function VenuePage() {
             className="bg-white rounded-2xl p-8 border border-[#e8d5b7] shadow-sm"
           >
             <p className="text-[#6b5744] leading-relaxed mb-6">
-              We have reserved a block of rooms at The Grand Leela Palace at a
+              We have reserved a block of rooms at {eventDetails.venue.name} at a
               special rate for our wedding guests. Please mention{' '}
-              <strong className="text-[#3d2c1e]">"Priya & Arjun Wedding"</strong>{' '}
+              <strong className="text-[#3d2c1e]">"{eventDetails.accommodation?.discountCode}"</strong>{' '}
               when booking to avail the discounted rate. Rooms are available from
-              13th to 15th November 2026.
+              {eventDetails.accommodation?.dates}.
             </p>
             <a
-              href="tel:+911139331234"
+              href={`tel:${eventDetails.venue.phone.replace(/\s+/g, '')}`}
               className="inline-flex items-center gap-2 px-6 py-3 border border-[#c9a96e] text-[#c9a96e] text-sm tracking-widest uppercase rounded-full hover:bg-[#c9a96e] hover:text-white transition-all duration-300"
             >
               <Phone className="w-4 h-4" />

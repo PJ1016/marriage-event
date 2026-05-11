@@ -16,7 +16,14 @@ import CountdownTimer from "../components/CountdownTimer";
 import SectionHeading from "../components/SectionHeading";
 import FloatingPetals from "../components/FloatingPetals";
 import DemoInviteCard from "../components/DemoInviteCard";
-import { eventDetails, scheduleEvents, galleryImages } from "../data/eventData";
+import {
+  eventDetails,
+  scheduleEvents,
+  galleryImages,
+  PACKAGES,
+  TESTIMONIALS,
+  siteConfig,
+} from "../data/eventData";
 import dayjs from "dayjs";
 import MusicToggle from "../components/MusicToggle";
 
@@ -28,87 +35,6 @@ const fadeUp: Variants = {
     transition: { duration: 0.8, delay: i * 0.15, ease: [0.22, 1, 0.36, 1] },
   }),
 };
-
-const PACKAGES = [
-  {
-    name: "Silver",
-    price: "₹4,999",
-    tagline: "Perfect start",
-    color: "from-[#8a9bb0] to-[#6b7d8f]",
-    border: "border-[#8a9bb0]/40",
-    features: [
-      "Beautiful invitation website",
-      "Countdown timer",
-      "Event schedule page",
-      "RSVP form",
-      "Mobile responsive",
-      "30-day hosting",
-    ],
-    cta: "Get Started",
-    popular: false,
-  },
-  {
-    name: "Gold",
-    price: "₹9,999",
-    tagline: "Most popular",
-    color: "from-[#c9a96e] to-[#f5d78e]",
-    border: "border-[#c9a96e]/60",
-    features: [
-      "Everything in Silver",
-      "Photo gallery (50 photos)",
-      "Venue map & directions",
-      "Our Story page",
-      "Custom domain name",
-      "1-year hosting",
-      "WhatsApp share link",
-    ],
-    cta: "Get Gold",
-    popular: true,
-  },
-  {
-    name: "Platinum",
-    price: "₹18,999",
-    tagline: "Royal experience",
-    color: "from-[#e8e0f0] to-[#c9b8e8]",
-    border: "border-[#c9b8e8]/50",
-    features: [
-      "Everything in Gold",
-      "Unlimited photos",
-      "Video background hero",
-      "Live streaming link",
-      "Guest messaging board",
-      "Admin dashboard",
-      "Priority support",
-      "2-year hosting",
-    ],
-    cta: "Go Platinum",
-    popular: false,
-  },
-];
-
-const TESTIMONIALS = [
-  {
-    name: "Sneha & Rahul",
-    location: "Mumbai",
-    text: "Our guests were blown away! Everyone kept asking how we made such a beautiful website. Worth every rupee.",
-    stars: 5,
-    img: "https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=100&q=80",
-  },
-  {
-    name: "Ananya & Vikram",
-    location: "Bangalore",
-    text: "The RSVP feature saved us so much time. No more calling 200 people! The design is absolutely stunning.",
-    stars: 5,
-    img: "https://images.unsplash.com/photo-1591604466107-ec97de577aff?w=100&q=80",
-  },
-  {
-    name: "Pooja & Karan",
-    location: "Delhi",
-    text: "We got so many compliments on our wedding website. It looked like something from a luxury magazine.",
-    stars: 5,
-    img: "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=100&q=80",
-  },
-];
 
 export default function HomePage() {
   const weddingDate = dayjs(eventDetails.weddingDate);
@@ -170,14 +96,14 @@ export default function HomePage() {
             transition={{ duration: 1.2, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
           >
             <h1
-              className="leading-none text-white"
+              className="leading-tight text-white"
               style={{ fontFamily: "'Cormorant Garamond', serif" }}
             >
-              <span className="block text-7xl sm:text-8xl md:text-9xl font-light">
-                {eventDetails.brideFirstName}
+              <span className="block text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-light">
+                {eventDetails.brideFirstName} {eventDetails.brideLastName}
               </span>
               <span
-                className="block text-3xl sm:text-4xl md:text-5xl italic my-1"
+                className="block text-2xl sm:text-3xl md:text-5xl italic my-1"
                 style={{
                   background:
                     "linear-gradient(90deg, #c9a96e, #f5d78e, #c9a96e)",
@@ -187,8 +113,8 @@ export default function HomePage() {
               >
                 &amp;
               </span>
-              <span className="block text-7xl sm:text-8xl md:text-9xl font-light">
-                {eventDetails.groomFirstName}
+              <span className="block text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-light">
+                {eventDetails.groomFirstName} {eventDetails.groomLastName}
               </span>
             </h1>
           </motion.div>
@@ -261,114 +187,6 @@ export default function HomePage() {
         </motion.div>
       </section>
 
-      {/* ── MARKETING PITCH + DEMO CARD ── */}
-      <section
-        className="py-24 md:py-32 relative overflow-hidden"
-        style={{
-          background: "linear-gradient(180deg, #0d0705 0%, #1a0f08 100%)",
-        }}
-      >
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid lg:grid-cols-2 gap-16 items-center">
-            <div className="space-y-8">
-              <motion.div
-                initial={{ opacity: 0, x: -40 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.8 }}
-              >
-                <div className="flex items-center gap-2 mb-4">
-                  <Sparkles className="w-4 h-4 text-[#c9a96e]" />
-                  <span className="text-[10px] tracking-[0.4em] uppercase text-[#c9a96e] font-sans">
-                    For Indian Weddings
-                  </span>
-                </div>
-                <h2
-                  className="text-5xl md:text-6xl font-light text-white leading-tight"
-                  style={{ fontFamily: "'Cormorant Garamond', serif" }}
-                >
-                  Your wedding,{" "}
-                  <span
-                    style={{
-                      background: "linear-gradient(90deg, #c9a96e, #f5d78e)",
-                      WebkitBackgroundClip: "text",
-                      WebkitTextFillColor: "transparent",
-                    }}
-                  >
-                    beautifully online
-                  </span>
-                </h2>
-                <p className="mt-4 text-white/80 text-lg leading-relaxed font-sans">
-                  Replace boring PDF invitations with a stunning, interactive
-                  wedding website. Share it on WhatsApp in seconds. Collect
-                  RSVPs automatically. Make your guests say{" "}
-                  <em className="text-[#c9a96e] not-italic">"wow"</em> before
-                  the wedding even begins.
-                </p>
-              </motion.div>
-
-              <motion.ul
-                initial={{ opacity: 0, x: -40 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.8, delay: 0.15 }}
-                className="space-y-3"
-              >
-                {[
-                  "Live countdown timer to your big day",
-                  "Online RSVP — no more phone calls",
-                  "Photo gallery for pre-wedding shoots",
-                  "Venue map & travel directions",
-                  "Share via WhatsApp, Instagram, email",
-                  "Works perfectly on every phone",
-                ].map((feat) => (
-                  <li
-                    key={feat}
-                    className="flex items-center gap-3 text-white/80 font-sans text-sm"
-                  >
-                    <span className="w-5 h-5 rounded-full bg-[#c9a96e]/20 border border-[#c9a96e]/40 flex items-center justify-center flex-shrink-0">
-                      <Check className="w-3 h-3 text-[#c9a96e]" />
-                    </span>
-                    {feat}
-                  </li>
-                ))}
-              </motion.ul>
-
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.6, delay: 0.3 }}
-                className="flex flex-wrap gap-4"
-              >
-                <a
-                  href="https://instagram.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-2 px-6 py-3 rounded-full text-sm tracking-widest uppercase font-sans font-semibold text-[#1a0f08]"
-                  style={{
-                    background: "linear-gradient(90deg, #c9a96e, #f5d78e)",
-                  }}
-                >
-                  <MessageCircle className="w-4 h-4" />
-                  DM to Order
-                </a>
-                <Link
-                  to="/rsvp"
-                  className="flex items-center gap-2 px-6 py-3 rounded-full text-sm tracking-widest uppercase font-sans border border-[#c9a96e]/40 text-[#c9a96e] hover:bg-[#c9a96e]/10 transition-colors"
-                >
-                  See Demo <ArrowRight className="w-4 h-4" />
-                </Link>
-              </motion.div>
-            </div>
-
-            <div className="flex justify-center">
-              <DemoInviteCard />
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* ── GALLERY PREVIEW ── */}
       <section
         className="py-24 md:py-32 relative"
@@ -423,117 +241,6 @@ export default function HomePage() {
               View Full Gallery <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
-        </div>
-      </section>
-
-      {/* ── PRICING ── */}
-      <section
-        className="py-24 md:py-32 relative overflow-hidden"
-        style={{ background: "#fdf8f3" }}
-      >
-        <div
-          className="absolute inset-0 flex items-center justify-center pointer-events-none select-none overflow-hidden"
-          aria-hidden="true"
-        >
-          <span
-            className="text-[20vw] font-light text-[#e8d5b7]/40 whitespace-nowrap"
-            style={{ fontFamily: "'Cormorant Garamond', serif" }}
-          >
-            Packages
-          </span>
-        </div>
-        <div className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-          <SectionHeading
-            eyebrow="Pricing"
-            title="Choose Your Package"
-            subtitle="Transparent pricing. No hidden charges. Delivered in 48 hours."
-          />
-          <div className="grid md:grid-cols-3 gap-8">
-            {PACKAGES.map((pkg, i) => (
-              <motion.div
-                key={pkg.name}
-                variants={fadeUp}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true }}
-                custom={i}
-                className={`relative rounded-[2rem] overflow-hidden border ${pkg.popular ? "border-[#c9a96e]/50 shadow-[0_20px_50px_rgba(201,169,110,0.15)] scale-105 z-10" : "border-black/5 shadow-sm"} bg-white/80 backdrop-blur-xl transition-all duration-500 hover:shadow-2xl`}
-              >
-                {pkg.popular && (
-                  <div
-                    className="absolute top-0 left-0 right-0 py-2 text-center text-[9px] tracking-[0.4em] uppercase font-bold text-[#1a0f08] font-sans"
-                    style={{
-                      background:
-                        "linear-gradient(90deg, #c9a96e, #f5d78e, #c9a96e)",
-                    }}
-                  >
-                    ✨ Most Popular ✨
-                  </div>
-                )}
-                <div className={`p-10 ${pkg.popular ? "pt-14" : ""}`}>
-                  <div className="mb-8 text-center">
-                    <div
-                      className={`inline-block px-4 py-1.5 rounded-full text-[10px] tracking-[0.2em] uppercase font-sans font-bold mb-4 bg-gradient-to-r ${pkg.color} text-[#1a0f08]`}
-                    >
-                      {pkg.name}
-                    </div>
-                    <p className="text-[#8a7060] text-[10px] tracking-widest uppercase font-sans mb-2">
-                      {pkg.tagline}
-                    </p>
-                    <div className="flex items-center justify-center gap-1">
-                      <span
-                        className="text-6xl font-light text-[#3d2c1e]"
-                        style={{ fontFamily: "'Cormorant Garamond', serif" }}
-                      >
-                        {pkg.price}
-                      </span>
-                    </div>
-                    <p className="text-[#8a7060] text-xs font-sans mt-1">
-                      all-inclusive price
-                    </p>
-                  </div>
-                  <ul className="space-y-4 mb-10">
-                    {pkg.features.map((feat) => (
-                      <li
-                        key={feat}
-                        className="flex items-start gap-3 text-sm text-[#6b5744] font-sans"
-                      >
-                        <div className="mt-1 flex-shrink-0 w-4 h-4 rounded-full bg-[#c9a96e]/10 flex items-center justify-center">
-                          <Check className="w-2.5 h-2.5 text-[#c9a96e]" />
-                        </div>
-                        {feat}
-                      </li>
-                    ))}
-                  </ul>
-                  <a
-                    href="https://instagram.com"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={`block w-full py-4 rounded-2xl text-xs tracking-[0.2em] uppercase text-center font-sans font-bold transition-all duration-300 ${pkg.popular ? "text-[#1a0f08] hover:shadow-xl hover:shadow-[#c9a96e]/40 hover:-translate-y-0.5" : "border border-[#c9a96e] text-[#c9a96e] hover:bg-[#c9a96e] hover:text-white"}`}
-                    style={
-                      pkg.popular
-                        ? {
-                            background:
-                              "linear-gradient(90deg, #c9a96e, #f5d78e, #c9a96e)",
-                          }
-                        : {}
-                    }
-                  >
-                    {pkg.cta}
-                  </a>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-          <motion.p
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            className="text-center text-sm text-[#6b5744] mt-10 font-sans"
-          >
-            💬 DM us on Instagram to get started · Delivered within 48 hours ·
-            100% satisfaction guaranteed
-          </motion.p>
         </div>
       </section>
 
@@ -765,7 +472,8 @@ export default function HomePage() {
             </h2>
             <p className="mt-6 text-white/80 text-lg font-sans leading-relaxed">
               Ready to give your guests an experience they'll never forget? DM
-              us on Instagram and we'll have your website ready in 48 hours.
+              us on Instagram and we'll have your website ready in{" "}
+              {siteConfig.deliveryTime}.
             </p>
           </motion.div>
 
@@ -777,7 +485,7 @@ export default function HomePage() {
             className="flex flex-col sm:flex-row items-center justify-center gap-4"
           >
             <a
-              href="https://instagram.com"
+              href={siteConfig.instagramUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-3 px-8 py-4 rounded-full text-sm tracking-widest uppercase font-sans font-semibold text-[#1a0f08] hover:shadow-2xl hover:shadow-[#c9a96e]/30 transition-all duration-300"
@@ -803,7 +511,8 @@ export default function HomePage() {
             transition={{ delay: 0.4 }}
             className="text-white/50 text-xs font-sans tracking-wider"
           >
-            Starting from ₹4,999 · Delivered in 48 hours · 50+ happy couples
+            Starting from {siteConfig.pricingFrom} · Delivered in{" "}
+            {siteConfig.deliveryTime} · 50+ happy couples
           </motion.p>
         </div>
       </section>

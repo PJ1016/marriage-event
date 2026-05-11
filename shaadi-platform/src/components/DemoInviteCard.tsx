@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 import { Heart } from 'lucide-react';
+import { eventDetails } from '../data/eventData';
 
 /**
  * A standalone "live demo" invitation card — the centrepiece of the
@@ -56,7 +57,7 @@ export default function DemoInviteCard() {
               className="text-5xl font-light text-white leading-tight"
               style={{ fontFamily: "'Cormorant Garamond', serif" }}
             >
-              Priya
+              {eventDetails.brideFirstName}
             </h2>
             <div className="flex items-center justify-center gap-3 my-1">
               <span className="h-px w-8 bg-[#c9a96e]/40" />
@@ -67,7 +68,7 @@ export default function DemoInviteCard() {
               className="text-5xl font-light text-white leading-tight"
               style={{ fontFamily: "'Cormorant Garamond', serif" }}
             >
-              Arjun
+              {eventDetails.groomFirstName}
             </h2>
           </div>
 

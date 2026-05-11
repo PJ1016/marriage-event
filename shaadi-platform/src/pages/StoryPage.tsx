@@ -1,56 +1,55 @@
-import { motion } from 'framer-motion';
-import SectionHeading from '../components/SectionHeading';
-import { eventDetails } from '../data/eventData';
-import { Heart } from 'lucide-react';
+import { motion } from "framer-motion";
+import SectionHeading from "../components/SectionHeading";
+import { eventDetails } from "../data/eventData";
+import { Heart } from "lucide-react";
 
 const milestones = [
   {
-    year: '2022',
-    month: 'October',
-    title: 'First Meeting',
+    year: "2022",
+    month: "October",
+    title: "First Meeting",
     description:
       "A mutual friend's Diwali celebration brought two strangers together. What started as a conversation about food turned into hours of laughter and an undeniable connection.",
-    emoji: '✨',
+    emoji: "✨",
   },
   {
-    year: '2023',
-    month: 'January',
-    title: 'First Date',
+    year: "2023",
+    month: "January",
+    title: "First Date",
     description:
-      'A quiet dinner at a rooftop restaurant in Mumbai. The city lights, the cool breeze, and the warmth of new beginnings — neither of us wanted the evening to end.',
-    emoji: '🌙',
+      "A quiet dinner at a rooftop restaurant in Mumbai. The city lights, the cool breeze, and the warmth of new beginnings — neither of us wanted the evening to end.",
+    emoji: "🌙",
   },
   {
-    year: '2023',
-    month: 'June',
-    title: 'Himachal Adventure',
+    year: "2023",
+    month: "June",
+    title: "Himachal Adventure",
     description:
-      'Our first trip together — trekking through the mountains of Himachal Pradesh. We discovered that we both love chai at 6 AM and terrible map-reading.',
-    emoji: '🏔️',
+      "Our first trip together — trekking through the mountains of Himachal Pradesh. We discovered that we both love chai at 6 AM and terrible map-reading.",
+    emoji: "🏔️",
   },
   {
-    year: '2024',
-    month: 'February',
-    title: 'Goa Getaway',
+    year: "2024",
+    month: "February",
+    title: "Goa Getaway",
     description:
-      'Sunsets on the beach, fresh seafood, and long walks. We realized that home isn\'t a place — it\'s a person.',
-    emoji: '🌊',
+      "Sunsets on the beach, fresh seafood, and long walks. We realized that home isn't a place — it's a person.",
+    emoji: "🌊",
   },
   {
-    year: '2024',
-    month: 'December',
-    title: 'The Proposal',
-    description:
-      'Under a sky full of stars in Udaipur, Arjun got down on one knee. Through happy tears, Priya said yes. The most magical night of our lives.',
-    emoji: '💍',
+    year: "2024",
+    month: "December",
+    title: "The Proposal",
+    description: `Under a sky full of stars in Udaipur, ${eventDetails.groomFirstName} got down on one knee. Through happy tears, ${eventDetails.brideFirstName} said yes. The most magical night of our lives.`,
+    emoji: "💍",
   },
   {
-    year: '2026',
-    month: 'November',
-    title: 'The Wedding',
+    year: "2026",
+    month: "November",
+    title: "The Wedding",
     description:
-      'And now, we invite you to witness the next chapter of our story. Join us as we begin forever together.',
-    emoji: '💒',
+      "And now, we invite you to witness the next chapter of our story. Join us as we begin forever together.",
+    emoji: "💒",
   },
 ];
 
@@ -62,7 +61,7 @@ export default function StoryPage() {
         className="py-24 md:py-32 text-center relative overflow-hidden"
         style={{
           background:
-            'linear-gradient(135deg, #3d2c1e 0%, #6b3a2a 50%, #3d2c1e 100%)',
+            "linear-gradient(135deg, #3d2c1e 0%, #6b3a2a 50%, #3d2c1e 100%)",
         }}
       >
         <div className="absolute inset-0 pointer-events-none">
@@ -81,10 +80,12 @@ export default function StoryPage() {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
-            className="text-5xl md:text-7xl text-white font-light mb-6"
+            className="text-4xl sm:text-5xl md:text-7xl text-white font-light mb-6 leading-tight"
             style={{ fontFamily: "'Cormorant Garamond', serif" }}
           >
-            {eventDetails.brideFirstName} & {eventDetails.groomFirstName}
+            {eventDetails.brideFirstName}{" "}
+            <span className="text-[#c9a96e] italic">&</span>{" "}
+            {eventDetails.groomFirstName}
           </motion.h1>
           <motion.p
             initial={{ opacity: 0, y: 20 }}
@@ -144,14 +145,14 @@ export default function StoryPage() {
                   viewport={{ once: true }}
                   transition={{ duration: 0.6, delay: 0.1 }}
                   className={`relative md:flex md:items-center md:gap-8 ${
-                    i % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse'
+                    i % 2 === 0 ? "md:flex-row" : "md:flex-row-reverse"
                   } mb-8 md:mb-16`}
                 >
                   {/* Content */}
                   <div className="md:w-5/12">
                     <div
                       className={`bg-white rounded-2xl p-6 shadow-sm border border-[#e8d5b7] hover:shadow-md transition-shadow ${
-                        i % 2 === 0 ? 'md:text-right' : 'md:text-left'
+                        i % 2 === 0 ? "md:text-right" : "md:text-left"
                       }`}
                     >
                       <p className="text-xs tracking-widest uppercase text-[#c9a96e] font-sans mb-1">

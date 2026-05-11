@@ -3,6 +3,8 @@ import { Link, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, Heart } from 'lucide-react';
 
+import { eventDetails } from '../data/eventData';
+
 const navLinks = [
   { label: 'Home', path: '/' },
   { label: 'Our Story', path: '/story' },
@@ -47,10 +49,11 @@ export default function Navbar() {
               fill="currentColor"
             />
             <span
-              className="font-serif text-xl md:text-2xl text-white tracking-wide"
+              className="font-serif text-base xs:text-lg sm:text-xl md:text-2xl text-white tracking-wide truncate max-w-[140px] xs:max-w-[180px] sm:max-w-none block"
               style={{ fontFamily: "'Cormorant Garamond', serif" }}
+              title={`${eventDetails.brideFirstName} & ${eventDetails.groomFirstName}`}
             >
-              Priya & Arjun
+              {eventDetails.brideFirstName} & {eventDetails.groomFirstName}
             </span>
           </Link>
 
