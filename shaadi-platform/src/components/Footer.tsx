@@ -12,7 +12,7 @@ export default function Footer() {
           >
             Priya & Arjun
           </h2>
-          <p className="text-sm tracking-widest uppercase text-[#b8a090]">
+          <p className="text-sm tracking-widest uppercase text-[#e8d5b7]/80">
             14 November 2026 · New Delhi
           </p>
 
@@ -27,14 +27,14 @@ export default function Footer() {
               <Link
                 key={link.path}
                 to={link.path}
-                className="text-xs tracking-widest uppercase text-[#b8a090] hover:text-[#c9a96e] transition-colors"
+                className="text-xs tracking-widest uppercase text-[#e8d5b7]/60 hover:text-[#c9a96e] transition-colors"
               >
                 {link.label}
               </Link>
             ))}
           </div>
 
-          <div className="pt-6 border-t border-[#5a3e2b] flex items-center justify-center gap-2 text-xs text-[#8a7060]">
+          <div className="pt-6 border-t border-[#5a3e2b] flex items-center justify-center gap-2 text-xs text-[#e8d5b7]/40">
             <span>Made with</span>
             <Heart className="w-3 h-3 text-[#c9a96e]" fill="currentColor" />
             <span>for our special day</span>

@@ -47,7 +47,7 @@ export default function Navbar() {
               fill="currentColor"
             />
             <span
-              className="font-serif text-xl md:text-2xl text-[#3d2c1e] tracking-wide"
+              className="font-serif text-xl md:text-2xl text-white tracking-wide"
               style={{ fontFamily: "'Cormorant Garamond', serif" }}
             >
               Priya & Arjun
@@ -63,7 +63,7 @@ export default function Navbar() {
                   className={`relative px-4 py-2 text-sm font-sans tracking-widest uppercase transition-colors duration-200 ${
                     location.pathname === link.path
                       ? 'text-[#c9a96e]'
-                      : 'text-white/60 hover:text-[#c9a96e]'
+                      : 'text-white/80 hover:text-[#c9a96e]'
                   }`}
                 >
                   {link.label}

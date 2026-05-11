@@ -41,7 +41,7 @@ export default function SectionHeading({
       {subtitle && (
         <p
           className={`max-w-xl mx-auto text-base leading-relaxed ${
-            light ? 'text-white/70' : 'text-[#8a7060]'
+            light ? 'text-white/80' : 'text-[#6b5744]'
           }`}
         >
           {subtitle}
@@ -49,11 +49,11 @@ export default function SectionHeading({
       )}
       <div className="flex items-center justify-center gap-3 pt-2">
         <span
-          className={`h-px w-12 ${light ? 'bg-white/30' : 'bg-[#e8d5b7]'}`}
+          className={`h-px w-12 ${light ? 'bg-white/40' : 'bg-[#c9a96e]/40'}`}
         />
         <span className="text-[#c9a96e] text-lg">✦</span>
         <span
-          className={`h-px w-12 ${light ? 'bg-white/30' : 'bg-[#e8d5b7]'}`}
+          className={`h-px w-12 ${light ? 'bg-white/40' : 'bg-[#c9a96e]/40'}`}
         />
       </div>
     </motion.div>
